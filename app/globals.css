@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --radius: 0rem;
+
+    /* 🎮 GAME BACKGROUND */
+    --background: oklch(0.12 0.02 260);
+    --foreground: oklch(0.95 0.02 260);
+
+    /* UI panels */
+    --card: oklch(0.18 0.03 260);
+    --card-foreground: oklch(0.95 0.02 260);
+
+    --popover: oklch(0.18 0.03 260);
+    --popover-foreground: oklch(0.95 0.02 260);
+
+    /* 🎮 NEON PRIMARY (cyber blue) */
+    --primary: oklch(0.7 0.25 250);
+    --primary-foreground: oklch(0.1 0 0);
+
+    /* 🎮 SECONDARY (purple neon) */
+    --secondary: oklch(0.6 0.25 300);
+    --secondary-foreground: oklch(0.95 0 0);
+
+    /* muted UI */
+    --muted: oklch(0.25 0.02 260);
+    --muted-foreground: oklch(0.7 0.02 260);
+
+    /* accent (green cyber) */
+    --accent: oklch(0.7 0.22 140);
+    --accent-foreground: oklch(0.1 0 0);
+
+    /* danger */
+    --destructive: oklch(0.7 0.25 30);
+
+    /* borders */
+    --border: oklch(0.35 0.03 260);
+    --input: oklch(0.3 0.03 260);
+
+    /* glow ring */
+    --ring: oklch(0.7 0.25 250);
+
+    /* charts (optional neon palette) */
+    --chart-1: oklch(0.7 0.25 250);
+    --chart-2: oklch(0.7 0.25 140);
+    --chart-3: oklch(0.7 0.25 300);
+    --chart-4: oklch(0.8 0.2 60);
+    --chart-5: oklch(0.75 0.22 20);
+
+    /* sidebar */
+    --sidebar: oklch(0.15 0.02 260);
+    --sidebar-foreground: oklch(0.95 0.02 260);
+
+    --sidebar-primary: oklch(0.7 0.25 250);
+    --sidebar-primary-foreground: oklch(0.1 0 0);
+
+    --sidebar-accent: oklch(0.6 0.25 300);
+    --sidebar-accent-foreground: oklch(0.95 0 0);
+
+    --sidebar-border: oklch(0.35 0.03 260);
+    --sidebar-ring: oklch(0.7 0.25 250);
+}
+
+/* DARK giữ giống root để consistent game theme */
+.dark {
+    --background: oklch(0.12 0.02 260);
+    --foreground: oklch(0.95 0.02 260);
+}
+
+* {
+    border-radius: var(--radius);
+}
+
+body {
+    color: hsl(var(--foreground));
+    background: hsl(var(--background));
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Pixel Border */
+.pixel-border {
+    border: 2px solid hsl(var(--primary));
+    box-shadow:
+        0 0 8px hsl(var(--primary)),
+        inset 0 0 4px hsl(var(--primary));
+}
+
+/* CRT Effect */
+.crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.3) 3px);
+    pointer-events: none;
+}
+
+/* Game Button */
+.game-button {
+    @apply pixel-border bg-primary text-primary-foreground px-6 py-3 font-bold uppercase tracking-wider;
+    transition: all 0.2s ease;
+}
+
+.game-button:hover {
+    box-shadow:
+        0 0 12px hsl(var(--primary)),
+        inset 0 0 6px hsl(var(--primary));
+    transform: translateY(-2px);
+}
+
+/* Game Card */
+.game-card {
+    @apply pixel-border bg-card p-6;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+}
+
+.game-card:hover {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.6);
+}
+
+/* Progress Bar */
+.game-progress {
+    @apply h-4 pixel-border bg-muted;
+    overflow: hidden;
+}
+
+.game-progress-fill {
+    @apply h-full bg-accent;
+    transition: width 0.5s ease;
+}
